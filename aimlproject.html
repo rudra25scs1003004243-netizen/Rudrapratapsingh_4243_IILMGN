@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StoryPuff — FULL AI EDITION (Upgraded)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- jsPDF for PDF export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg: linear-gradient(135deg, #d2b48c, #f5f5dc); /* tan to cream */
+  --card:#fffaf2cc; 
+  --muted:#6b5e4a;
+  --accent:#d18547; 
+  --accent2:#f2cfa0;
+}
+
+/* --- SIMPLE BROWN LOGO STYLE --- */
+#logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #5b3a29; /* deep brown */
+  text-shadow: 2px 2px 0px #e6d5c3; /* cream shadow for soft effect */
+}
+
+body{
+  position: relative;
+  z-index: 1;
+  font-family:Poppins,Arial;
+  margin:0;
+  padding:20px;
+
+  /* 🍂 Brown & Cream Soft Gradient */
+  background-image: var(--bg);
+  background-size: 300% 300%;
+  animation:bgAnim 12s ease infinite;
+
+  color:#222;
+}
+
+
+.container{max-width:1100px;margin:0 auto}
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,0.15);
+  margin-bottom:22px;
+  border:3px solid #fff4;
+}
+.btn{
+  padding:12px 18px;
+  border-radius:14px;
+  border:none;
+  background:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+  margin:4px;
+  font-size:16px;
+  transition:transform .15s;
+}
+.btn:hover{transform:scale(1.07);}
+.btn.secondary{background:var(--accent2)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flex{display:flex;gap:12px;flex-wrap:wrap}
+.story-img{
+  width:100%;border-radius:16px;margin:10px 0;max-height:340px;object-fit:cover;
+  box-shadow:0 6px 20px rgba(0,0,0,0.18);
+}
+textarea,input{
+  width:100%;padding:12px;border-radius:12px;border:2px solid #ffe0f0;font-size:15px;
+  background:#fff8;
+}
+.loading{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:999;opacity:0;pointer-events:none;transition:opacity .18s}
+.loading.show{opacity:1;pointer-events:auto}
+.loader{width:140px;height:140px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;border:4px solid #ffbde6}
+.spinner{width:50px;height:50px;border-radius:50%;border:6px solid #ffe3f4;border-top-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story-text{min-height:140px;line-height:1.7;font-size:18px;white-space:pre-wrap}
+.pill{
+  background:#fff8;padding:10px 14px;border-radius:999px;border:2px solid #ffd6ec;font-weight:700;cursor:pointer;font-size:15px;
+  transition:transform .15s;
+}
+.pill:hover{transform:scale(1.1)}
+
+
+
+/* ---------- NETFLIX DARK MODE ---------- */
+
+.dark {
+  --bg: #000000;
+  --card: #141414;
+  --muted: #b3b3b3;
+  --accent: #e50914;
+  --accent2: #e50914;
+  color: #ffffff;
+}
+
+/* ⭐ FIX: Force custom magical background even in dark mode ⭐ */
+.dark body {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(135deg, #444, #222, #111) !important;
+  background-size: 300% 300% !important;
+  animation: bgAnim 12s ease infinite !important;
+}
+
+.dark .card {
+  background: #141414;
+  border: 2px solid #262626;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  color: #ffffff;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark label,
+.dark p,
+.dark span,
+.dark .story-text {
+  color: #ffffff !important;
+}
+
+.dark .muted {
+  color: #b3b3b3 !important;
+}
+
+.dark textarea,
+.dark input {
+  background: #0a0a0a;
+  border: 2px solid #333;
+  color: #fff;
+}
+
+.dark .btn {
+  background: #e50914;
+  color: #fff;
+}
+
+.dark .btn.secondary {
+  background: #333;
+  color: #fff;
+}
+
+.dark .pill {
+  background: #0f0f0f;
+  border: 2px solid #333;
+  color: #fff;
+}
+
+.dark .story-img {
+  box-shadow: 0 0 25px rgba(229, 9, 20, 0.3);
+}
+
+/* Smooth transition */
+body, .card, .btn, .pill, input, textarea, select, .story-text {
+  transition: background 0.25s ease, color 0.25s ease, border 0.25s ease;
+}
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<div class="row" style="align-items:center;">
+  
+  <!-- NEW LOGO -->
+  <div style="flex:1;">
+ <h1 id="logo">STORYPUFF</h1>
+
+
+
+
+
+
+  </div>
+
+  <!-- Theme Button -->
+  <div>
+    <button class="pill" id="themeToggle">Toggle Theme</button>
+  </div>
+
+</div>
+
+
+<div class="card">
+  <h3>GENRES</h3>
+  <div id="genreButtons" class="flex"></div>
+</div>
+
+<div class="card" id="storyCard">
+  <h3 id="storyTitle">Your Story</h3>
+  <img id="storyImg" class="story-img" src="" alt="Illustration" />
+  <div id="storyText" class="story-text">Pick a genre to generate a story.</div>
+
+  <div style="margin-top:12px" class="row">
+    <button class="btn" id="playBrowser">🔊 Browser Voice</button>
+    <button class="btn secondary" id="playAI">🤖 AI Voice</button>
+    <button class="btn secondary" id="pauseBtn">⏸ Pause</button>
+    <button class="btn secondary" id="stopBtn">⛔ Stop</button>
+    <label style="font-weight:700">Speed:</label>
+    <select id="voiceSpeed" style="padding:6px;border-radius:6px;border:1px solid #ccc">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+  </div>
+
+  <div style="margin-top:12px" class="row">
+    <button class="btn" id="saveStory">💾 Save</button>
+    <button class="btn secondary" id="favBtn">⭐ Favorite</button>
+    <button class="btn" id="pdfBtn">📄 Export PDF</button>
+    <button class="btn" id="downloadBackup">⬇ Backup JSON</button>
+    <label class="pill" for="uploadBackup">Restore</label>
+    <input id="uploadBackup" type="file" style="display:none" />
+  </div>
+
+  <div style="margin-top:12px">
+    <div style="font-weight:700">Saved Stories:</div>
+    <div id="favList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+
+    <!-- RESET STORY BUTTON -->
+    <button class="btn secondary" id="resetStoryBtn" style="margin-top:12px">🔄 Reset Story</button>
+</div>
+
+
+<div class="card">
+  <h3>AI Actions</h3>
+  <div class="row">
+    <button class="btn" id="continueBtn">Continue Story</button>
+    <button class="btn secondary" id="funnyBtn">Make Funnier</button>
+    <button class="btn secondary" id="scarierBtn">Make Scarier</button>
+    <button class="btn secondary" id="emoBtn">More Emotional</button>
+    <button class="btn secondary" id="summaryBtn">Summarize</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Talk to Characters</h3>
+  <textarea id="charMsg" placeholder="Say something to a character..."></textarea>
+  <div style="margin-top:8px" class="row"><button class="btn" id="sendChar">Send</button><div id="charReply" style="padding:8px"></div></div>
+</div>
+
+<div class="card">
+  <h3>Custom Story Builder</h3>
+  <input id="custName" placeholder="Main character name" />
+  <input id="custSetting" placeholder="Setting" />
+  <input id="custTone" placeholder="Tone (funny, dark, magical...)" />
+  <div style="margin-top:8px" class="row"><button class="btn" id="genCustom">Generate Custom Story</button></div>
+</div>
+
+</div>
+
+<!-- Loading overlay -->
+<div class="loading" id="loading"><div class="loader"><div class="spinner"></div><div style="margin-top:10px">Working...</div></div></div>
+
+<script>
+// --------- Configuration ---------
+const BASE = 'https://storypuff-backend.yuvang-25scs1003000813.workers.dev';
+const STORY_ENDPOINT = BASE + '/api/story';
+const IMAGE_ENDPOINT = BASE + '/api/image';
+const VOICE_ENDPOINT = BASE + '/api/voice';
+
+// ---------- State ----------
+let story = "";
+let paragraphs = [];
+let genreList = ["Adventure","Horror","Romantic","Sci-Fi","Fairy Tale","Mystery"];
+let aiAudio = null;
+let memory = JSON.parse(localStorage.getItem('storypuff_memory')||'{}');
+
+// ---------- Helpers ----------
+function showLoading(on=true){ document.getElementById('loading').classList.toggle('show', !!on); }
+function toast(msg){ try{console.log(msg);}catch(e){} }
+function saveMemory(){ localStorage.setItem('storypuff_memory', JSON.stringify(memory)); }
+
+// ---------- Init UI ----------
+window.addEventListener('load', ()=>{
+  const gb = document.getElementById('genreButtons');
+  genreList.forEach(g=>{ const b=document.createElement('button'); b.className='btn'; b.innerText=g; b.onclick=()=>generate(g); gb.appendChild(b); });
+  // load favorites
+  loadFavorites();
+  // theme
+  document.getElementById('themeToggle').onclick = ()=>{ document.documentElement.classList.toggle('dark'); };
+  // controls
+  document.getElementById('playBrowser').onclick = ()=>playBrowser();
+  document.getElementById('playAI').onclick = ()=>playAI();
+  document.getElementById('pauseBtn').onclick = ()=>{ speechSynthesis.pause(); if(aiAudio) aiAudio.pause(); };
+  document.getElementById('stopBtn').onclick = ()=>{ speechSynthesis.cancel(); if(aiAudio){ aiAudio.pause(); aiAudio.currentTime=0; } };
+  document.getElementById('saveStory').onclick = saveCurrent;
+  document.getElementById('favBtn').onclick = toggleFav;
+  document.getElementById('pdfBtn').onclick = exportPDF;
+  document.getElementById('downloadBackup').onclick = downloadBackup;
+  document.getElementById('uploadBackup').onchange = importBackup;
+  document.getElementById('continueBtn').onclick = continueStory;
+  document.getElementById('funnyBtn').onclick = ()=>rewrite('funny');
+  document.getElementById('scarierBtn').onclick = ()=>rewrite('scarier');
+  document.getElementById('emoBtn').onclick = ()=>rewrite('emotional');
+  document.getElementById('summaryBtn').onclick = summarize;
+  document.getElementById('sendChar').onclick = talkChar;
+  document.getElementById('genCustom').onclick = buildCustom;
+
+  // restore last
+  if(memory.last && memory.last.story){ story = memory.last.story; document.getElementById('storyTitle').innerText = (memory.last.genre? memory.last.genre+' Story':'Story') ; typeWriter(story, 0); if(memory.last.img) document.getElementById('storyImg').src = memory.last.img; }
+});
+
+// ---------- Backend helpers (calls your Worker backend) ----------
+async function backendStory(prompt){
+  showLoading(true);
+  try{
+    const r = await fetch(STORY_ENDPOINT,{
+      method:'POST',
+      mode:'cors',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({prompt})
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json();
+    return j.story||j.text||'';
+  }catch(e){console.error('backendStory',e); return '';}finally{showLoading(false)}
+}
+async function backendImage(prompt){
+  try{
+    const r = await fetch(IMAGE_ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({prompt})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json();
+    return j.url || j.image || '';
+  }catch(e){console.error('backendImage',e); return ''}
+}
+async function backendVoice(text){
+  try{
+    const r = await fetch(VOICE_ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'audio/mpeg,application/octet-stream'},body:JSON.stringify({text})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const blob = await r.blob();
+    return blob;
+  }catch(e){console.error('backendVoice',e); return null}
+}
+
+// ---------- Core features ----------
+async function generate(genre){
+  const text = await backendStory(genre);
+  if(!text) return alert('Generation failed. Is backend running?');
+  paragraphs = text.split(/\r?\n{2,}/).map(s=>s.trim()).filter(Boolean);
+  story = text;
+  typeWriter(text);
+  document.getElementById('storyTitle').innerText = genre + ' Story';
+  const img = await backendImage('Illustration: '+genre);
+  if(img) document.getElementById('storyImg').src = img;
+  memory.last = { genre, story, img }; saveMemory();
+}
+
+// typing effect
+let typeTimer=null;
+function typeWriter(text, speed=18){
+  const el = document.getElementById('storyText');
+  if(typeTimer) clearInterval(typeTimer);
+  if(!text){ el.innerText=''; return; }
+  el.innerText=''; let i=0;
+  // if speed === 0 print instantly
+  if(speed<=0){ el.innerText = text; return; }
+  typeTimer = setInterval(()=>{ el.innerText += text.charAt(i) || ''; i++; if(i>=text.length){ clearInterval(typeTimer); typeTimer=null; } }, speed);
+}
+
+async function continueStory(){
+  if(!story) return alert('No story to continue');
+  const next = await backendStory('continue: '+story);
+  if(!next) return alert('Continue failed');
+  story = story + '\n\n' + next;
+  typeWriter(story);
+  memory.last = memory.last || {}; memory.last.story = story; saveMemory();
+}
+
+async function rewrite(style){
+  if(!story) return alert('No story to rewrite');
+  const out = await backendStory(style+': '+story);
+  if(!out) return alert('Rewrite failed');
+  story = out; typeWriter(story); memory.last.story=story; saveMemory();
+}
+
+async function summarize(){ if(!story) return alert('No story to summarize'); const s = await backendStory('summarize: '+story); if(s) alert(s); }
+
+async function talkChar(){ const msg = document.getElementById('charMsg').value; if(!msg) return alert('Type a message'); const rep = await backendStory('reply to: '+msg+' using: '+story); document.getElementById('charReply').innerText = rep || 'No reply'; }
+
+async function buildCustom(){ const n=document.getElementById('custName').value||'Protagonist'; const s=document.getElementById('custSetting').value||'a strange land'; const t=document.getElementById('custTone').value||'magical'; const prompt = JSON.stringify({name:n,setting:s,tone:t}); const text=await backendStory('custom:'+prompt); if(!text) return alert('Generation failed'); story=text; typeWriter(text); document.getElementById('storyTitle').innerText='Custom Story'; const img=await backendImage('Illustration of '+n+' in '+s); if(img) document.getElementById('storyImg').src=img; memory.last.story=story; memory.last.img=img; saveMemory(); }
+
+// ---------- Voice ----------
+function playBrowser(){ if(!story.trim()) return alert('No story'); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(story); u.rate=parseFloat(document.getElementById('voiceSpeed').value||1); speechSynthesis.speak(u); }
+async function playAI(){ if(!story.trim()) return alert('No story'); const rate=parseFloat(document.getElementById('voiceSpeed').value||1); showLoading(true); try{ const blob=await backendVoice(story); if(!blob) return alert('Voice generation failed'); const url=URL.createObjectURL(blob); if(aiAudio){ try{ aiAudio.pause(); URL.revokeObjectURL(aiAudio.src);}catch(e){} }
+  aiAudio=new Audio(url); aiAudio.playbackRate=rate; aiAudio.onended = ()=> { try{ URL.revokeObjectURL(url);}catch(e){} showLoading(false); };
+  aiAudio.play();
+}catch(e){console.error(e); alert('Voice failed')}finally{ /* hide handled in onended */ }
+}
+
+// ---------- Save / Favorites / Backup ----------
+function saveCurrent(){ if(!story) return; const id='storypuff_saved_'+Date.now(); const obj={story,created:Date.now()}; localStorage.setItem(id,JSON.stringify(obj)); loadFavorites(); toast('Saved'); }
+function toggleFav(){ const key='storypuff_fav'; if(localStorage.getItem(key)){ localStorage.removeItem(key); document.getElementById('favBtn').innerText='⭐ Favorite'; } else { localStorage.setItem(key,JSON.stringify({story,created:Date.now()})); document.getElementById('favBtn').innerText='★ Favorited'; } loadFavorites(); }
+function loadFavorites(){ const favList=document.getElementById('favList'); favList.innerHTML=''; // show favorites and saved
+  const fav = localStorage.getItem('storypuff_fav'); if(fav){ try{ const fobj = JSON.parse(fav); const b = document.createElement('div'); b.className='pill'; b.innerText='★ Favorited — '+new Date(fobj.created).toLocaleString(); b.onclick=()=>{ story=fobj.story; typeWriter(story); }; favList.appendChild(b); }catch(e){} }
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('storypuff_saved_')){ try{ const obj=JSON.parse(localStorage.getItem(k)); const pill=document.createElement('div'); pill.className='pill'; pill.innerText=new Date(obj.created).toLocaleString(); pill.onclick=()=>{ story=obj.story; typeWriter(story); }; favList.appendChild(pill); }catch(e){} }
+  }
+}
+
+function downloadBackup(){ const data={memory, saved:[]}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('storypuff_saved_')) data.saved.push(JSON.parse(localStorage.getItem(k))); }
+  const blob=new Blob([JSON.stringify(data, null, 2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='storypuff_backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function importBackup(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.memory){ memory=j.memory; saveMemory(); } if(Array.isArray(j.saved)){ j.saved.forEach(s=>localStorage.setItem('storypuff_saved_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),JSON.stringify(s))); } loadFavorites(); alert('Restored'); }catch(err){alert('Invalid file')} }; r.readAsText(f); }
+
+// ---------- Export PDF (uses jsPDF) ----------
+async function exportPDF(){ if(!story) return alert('No story to export'); showLoading(true); try{ const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'pt',format:'a4'}); const margin=40; let y=60; doc.setFontSize(16); doc.text(document.getElementById('storyTitle').innerText,margin,y); y+=26; doc.setFontSize(11); const paras=story.split(/\r?\n{2,}/);
+    for(let p of paras){ const lines = doc.splitTextToSize(p,520); if(y+lines.length*14>780){ doc.addPage(); y=60; } doc.text(lines, margin, y); y+=lines.length*14+12; }
+    // add image if available
+    const imgSrc=document.getElementById('storyImg').src; if(imgSrc){ try{ const imgData = await fetch(imgSrc).then(r=>r.blob()).then(b=>new Promise((res)=>{ const reader=new FileReader(); reader.onload=()=>res(reader.result); reader.readAsDataURL(b); })); doc.addPage(); doc.addImage(imgData,'JPEG',margin,80,480,300); }catch(e){console.warn('image pdf failed',e);} }
+    doc.save('storypuff_story.pdf');
+  }catch(e){console.error(e);alert('Export failed')}finally{showLoading(false)} }
+// ---------- Reset Story ----------
+document.getElementById('resetStoryBtn').onclick = () => {
+  story = "";
+  paragraphs = [];
+
+  document.getElementById('storyTitle').innerText = "Your Story";
+  document.getElementById('storyText').innerText = "Pick a genre to generate a story.";
+  document.getElementById('storyImg').src = "";
+
+  // stop voice
+  speechSynthesis.cancel();
+  if (aiAudio) {
+    aiAudio.pause();
+    aiAudio.currentTime = 0;
+  }
+
+  // clear memory
+  if (memory.last) {
+    delete memory.last;
+    saveMemory();
+  }
+
+  alert("Story has been reset.");
+};
+
+</script>
+
+<div class="doodle-clouds">
+  <div class="cloud" style="top: 20%; animation-delay: 0s;"></div>
+  <div class="cloud" style="top: 45%; animation-delay: 8s; transform: scale(1.2);"></div>
+  <div class="cloud" style="top: 70%; animation-delay: 16s;"></div>
+</div>
+
+</body>
+</html>
